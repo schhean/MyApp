@@ -12,9 +12,6 @@ import {
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-// ok123.
-
-// On définit à quoi ressemble une "Note"
 interface Note {
   id: string;
   content: string;
@@ -23,36 +20,33 @@ interface Note {
 
 function App(): React.JSX.Element {
   const [text, setText] = useState<string>('');
-  const [notes, setNotes] = useState<Note[]>([]); // Notre liste de notes
+  const [notes, setNotes] = useState<Note[]>([]); 
 
-  // Charger les notes au démarrage de l'app
+
   useEffect(() => {
     loadNotes();
   }, []);
 
-  // Sauvegarder la liste complète dans le téléphone
   const saveNotesToStorage = async (notesToSave: Note[]) => {
     try {
-      const jsonValue = JSON.stringify(notesToSave); // On transforme le tableau en texte
+      const jsonValue = JSON.stringify(notesToSave); 
       await AsyncStorage.setItem('@mes_notes_liste', jsonValue);
     } catch (e) {
       console.error("Erreur de sauvegarde", e);
     }
   };
 
-  // Lire les notes depuis le téléphone
   const loadNotes = async () => {
     try {
       const jsonValue = await AsyncStorage.getItem('@mes_notes_liste');
       if (jsonValue != null) {
-        setNotes(JSON.parse(jsonValue)); // On re-transforme le texte en tableau
+        setNotes(JSON.parse(jsonValue)); 
       }
     } catch (e) {
       console.error("Erreur de lecture", e);
     }
   };
 
-  // Ajouter une note
   const addNote = () => {
     if (text.trim().length === 0) {
       Alert.alert("Erreur", "La note ne peut pas être vide");
@@ -60,25 +54,23 @@ function App(): React.JSX.Element {
     }
 
     const newNote: Note = {
-      id: Date.now().toString(), // Un ID unique basé sur l'heure
+      id: Date.now().toString(), 
       content: text,
       date: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString(),
     };
 
-    const newNotesList = [newNote, ...notes]; // On ajoute la nouvelle note au début
-    setNotes(newNotesList); // Mise à jour de l'affichage
-    saveNotesToStorage(newNotesList); // Sauvegarde physique
-    setText(''); // On vide le champ texte
+    const newNotesList = [newNote, ...notes]; 
+    setNotes(newNotesList); 
+    saveNotesToStorage(newNotesList); 
+    setText(''); 
   };
 
-  // Supprimer une note
   const deleteNote = (id: string) => {
     const newNotesList = notes.filter(note => note.id !== id);
     setNotes(newNotesList);
     saveNotesToStorage(newNotesList);
   };
 
-  // Le rendu d'une seule note dans la liste
   const renderNoteItem = ({ item }: { item: Note }) => (
     <View style={styles.card}>
       <View style={styles.cardContent}>
@@ -131,7 +123,7 @@ function App(): React.JSX.Element {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F2F2F7', // Gris clair style iOS
+    backgroundColor: '#F2F2F7', 
   },
   header: {
     padding: 20,
@@ -183,7 +175,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    // Ombres
     shadowColor: "#000",
     shadowOffset: {
       width: 0,
